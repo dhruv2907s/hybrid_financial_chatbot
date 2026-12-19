@@ -404,7 +404,7 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 }
 /* Sidebar caption */
 [data-testid="stSidebar"] .stCaption p {
-    color: #3a4a5a !important;
+    color: #7c8da1 !important;
     font-size: 11px !important;
 }
 
@@ -412,40 +412,24 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
 [data-testid="stHeader"] { background: transparent !important; }
 
 /* ── MAIN CHAT AREA ── */
-.user-bubble {
-    background: #0f1620;
-    border: 1px solid #1e2c3a;
-    border-left: 3px solid #3d78c0;
-    border-radius: 0 8px 8px 0;
-    padding: 14px 18px;
-    margin: 14px 0 6px 0;
-    font-size: 14px;
-    color: #c4cad6;
-    line-height: 1.6;
+[data-testid="stChatMessage"] {
+    background: #0c1018 !important;
+    border: 1px solid #18222e !important;
+    border-radius: 10px !important;
+    padding: 16px 20px !important;
+    margin: 8px 0 !important;
 }
 
-.bot-bubble {
-    background: #0c1018;
-    border: 1px solid #18222e;
-    border-radius: 8px;
-    padding: 22px 26px;
-    margin: 6px 0 14px 0;
-    font-size: 13.5px;
-    line-height: 1.8;
-    color: #a8b4c4;
-}
-
-/* Tables inside bot bubble */
-.bot-bubble table {
+[data-testid="stChatMessage"] table {
     width: 100%;
     border-collapse: collapse;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12.5px;
-    margin: 14px 0;
+    margin: 12px 0;
     border-radius: 6px;
     overflow: hidden;
 }
-.bot-bubble table th {
+[data-testid="stChatMessage"] table th {
     background: #131c28;
     color: #6aabff;
     padding: 10px 14px;
@@ -454,48 +438,39 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     letter-spacing: 0.04em;
     border-bottom: 2px solid #1e2c3a;
 }
-.bot-bubble table td {
+[data-testid="stChatMessage"] table td {
     padding: 9px 14px;
-    border-bottom: 1px solid #111820;
-    color: #9aaabb;
+    border-bottom: 1px solid #141c26;
+    color: #c4cad6;
 }
-.bot-bubble table tr:last-child td { border-bottom: none; }
-.bot-bubble table tr:hover td { background: #0f1620; }
+[data-testid="stChatMessage"] table tr:last-child td { border-bottom: none; }
+[data-testid="stChatMessage"] table tr:hover td { background: #101822; }
 
-/* Headings inside bot bubble */
-.bot-bubble h2 {
+[data-testid="stChatMessage"] h2 {
     font-family: 'IBM Plex Mono', monospace !important;
     font-size: 15px !important;
-    color: #d8e0ee !important;
+    color: #e2e8f4 !important;
     border-bottom: 1px solid #18222e;
-    padding-bottom: 10px;
-    margin: 0 0 18px 0 !important;
-    letter-spacing: -0.01em;
+    padding-bottom: 8px;
+    margin: 0 0 14px 0 !important;
 }
-.bot-bubble h3 {
+[data-testid="stChatMessage"] h3 {
     font-family: 'IBM Plex Mono', monospace !important;
-    font-size: 10px !important;
-    color: #3d78c0 !important;
+    font-size: 11px !important;
+    color: #6aabff !important;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    margin: 22px 0 10px 0 !important;
+    letter-spacing: 0.12em;
+    margin: 16px 0 8px 0 !important;
 }
-.bot-bubble hr {
-    border: none;
-    border-top: 1px solid #141e28;
-    margin: 18px 0;
-}
-.bot-bubble strong { color: #d0d8e8; }
-.bot-bubble em { color: #607080; font-size: 12px; }
-.bot-bubble code {
+[data-testid="stChatMessage"] strong { color: #e2e8f4; }
+[data-testid="stChatMessage"] code {
     background: #131c28;
     color: #6aabff;
     padding: 2px 6px;
-    border-radius: 3px;
+    border-radius: 4px;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 12px;
 }
-.bot-bubble p { margin: 8px 0; }
 
 /* ── THINKING INDICATOR ── */
 .thinking-bar {
@@ -539,7 +514,7 @@ html, body, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
     box-shadow: 0 0 0 2px rgba(61,120,192,0.15) !important;
 }
 [data-testid="stChatInput"] textarea::placeholder {
-    color: #2a3a4a !important;
+    color: #6b7c93 !important;
 }
 
 /* ── HIDE STREAMLIT CHROME ── */
@@ -623,7 +598,7 @@ with col_title:
                     color:#e0e8f8; letter-spacing:-0.03em; line-height:1.1;">
             FinanceBot
         </div>
-        <div style="font-size:12px; color:#2e4256; margin-top:5px; font-family:'IBM Plex Mono',monospace;">
+        <div style="font-size:12px; color:#7c8da1; margin-top:5px; font-family:'IBM Plex Mono',monospace;">
             FORECAST &nbsp;·&nbsp; REGIME DETECTION &nbsp;·&nbsp; MONTE CARLO
         </div>
     </div>
@@ -636,21 +611,21 @@ with col_status:
         <div style="display:flex; align-items:center; gap:6px;">
             <div style="width:7px;height:7px;border-radius:50%;background:#2ecc71;
                         box-shadow:0 0 6px #2ecc71;"></div>
-            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#3a5a3a;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fd99b;">
                 TFT Model Online
             </span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
             <div style="width:7px;height:7px;border-radius:50%;background:#2ecc71;
                         box-shadow:0 0 6px #2ecc71;"></div>
-            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#3a5a3a;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fd99b;">
                 Risk Engine Online
             </span>
         </div>
         <div style="display:flex; align-items:center; gap:6px;">
             <div style="width:7px;height:7px;border-radius:50%;background:#2ecc71;
                         box-shadow:0 0 6px #2ecc71;"></div>
-            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#3a5a3a;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#6fd99b;">
                 Live Data Online
             </span>
         </div>
@@ -682,15 +657,8 @@ if "messages" not in st.session_state:
 # RENDER CHAT HISTORY
 # ──────────────────────────────────────────────
 for msg in st.session_state.messages:
-    if msg["role"] == "user":
-        st.markdown(
-            f'<div class="user-bubble">{msg["content"]}</div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown('<div class="bot-bubble">', unsafe_allow_html=True)
+    with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
-        st.markdown('</div>', unsafe_allow_html=True)
 
 
 # ──────────────────────────────────────────────
@@ -706,32 +674,16 @@ if prefill:
     user_input = prefill
 
 if user_input:
-    # Show user message
     st.session_state.messages.append({"role": "user", "content": user_input})
-    st.markdown(
-        f'<div class="user-bubble">{user_input}</div>',
-        unsafe_allow_html=True,
-    )
+    with st.chat_message("user"):
+        st.markdown(user_input)
 
-    # Thinking indicator
-    thinking = st.empty()
-    thinking.markdown(
-        '<div class="thinking-bar">'
-        '<div class="dot1"></div><div class="dot2"></div><div class="dot3"></div>'
-        '&nbsp; Analyzing...</div>',
-        unsafe_allow_html=True,
-    )
+    with st.chat_message("assistant"):
+        with st.spinner("Analyzing..."):
+            try:
+                response = run_agent(user_input)
+            except Exception as e:
+                response = f"**Error:** `{str(e)}`"
+        st.markdown(response)
 
-    # Run agent
-    try:
-        response = run_agent(user_input)
-    except Exception as e:
-        response = f"**Error:** `{str(e)}`\n\nCheck the terminal for a full traceback."
-
-    thinking.empty()
-
-    # Show response
     st.session_state.messages.append({"role": "assistant", "content": response})
-    st.markdown('<div class="bot-bubble">', unsafe_allow_html=True)
-    st.markdown(response)
-    st.markdown('</div>', unsafe_allow_html=True)
