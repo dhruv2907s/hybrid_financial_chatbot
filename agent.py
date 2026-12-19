@@ -260,7 +260,9 @@ PASSTHROUGH_TOOLS = {
 # LLM
 # ──────────────────────────────────────────────
 
-os.environ["GROQ_API_KEY"] = os.getenv("")
+from dotenv import load_dotenv
+
+load_dotenv()
 
 llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
 llm_with_tools = llm.bind_tools(ALL_TOOLS)
