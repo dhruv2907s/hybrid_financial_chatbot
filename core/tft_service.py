@@ -31,6 +31,8 @@ class TFTService:
 
             def _compat_torch_load(*args, **kwargs):
                 kwargs.setdefault("weights_only", False)
+                if kwargs.get("map_location") is None:
+                    kwargs["map_location"] = self.device
                 obj = orig_torch_load(*args, **kwargs)
                 if isinstance(obj, dict) and isinstance(obj.get("hyper_parameters"), dict):
                     hparams = obj["hyper_parameters"]
@@ -191,7 +193,7 @@ class TFTService:
                     dataloader, 
                     mode="quantiles", 
                     return_x=False, 
-                    trainer_kwargs={"accelerator": "auto", "enable_progress_bar": False, "enable_model_summary": False}
+                    trainer_kwargs={"accelerator": "cpu" if self.device.type == "cpu" else "auto", "enable_progress_bar": False, "enable_model_summary": False}
                 )
                 
             predicted_return = raw_output[0][0][1].cpu().item()
