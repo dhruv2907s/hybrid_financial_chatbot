@@ -27,19 +27,47 @@ class TFTService:
         try:
             # PyTorch 2.6+ defaults torch.load(..., weights_only=True), which rejects
             # pytorch_forecasting encoders/normalizers stored inside Lightning checkpoints.
+            # Also sanitize CUDA devices stored inside pickled metric objects (e.g. QuantileLoss._device)
+            # and legacy monotone_constaints typo in hyper_parameters.
             orig_torch_load = torch.load
+            target_device = self.device
+
+            def _sanitize_obj(value, seen):
+                obj_id = id(value)
+                if obj_id in seen:
+                    return value
+                if isinstance(value, torch.device):
+                    return target_device if value.type == "cuda" and target_device.type == "cpu" else value
+                if isinstance(value, torch.Tensor):
+                    return value.to(target_device) if value.device.type == "cuda" and target_device.type == "cpu" else value
+                seen.add(obj_id)
+                if isinstance(value, dict):
+                    if "monotone_constaints" in value:
+                        v = value.pop("monotone_constaints")
+                        value.setdefault("monotone_constraints", v)
+                    for k in list(value.keys()):
+                        value[k] = _sanitize_obj(value[k], seen)
+                    return value
+                if isinstance(value, list):
+                    for idx in range(len(value)):
+                        value[idx] = _sanitize_obj(value[idx], seen)
+                    return value
+                if isinstance(value, tuple):
+                    return tuple(_sanitize_obj(item, seen) for item in value)
+                if hasattr(value, "__dict__"):
+                    for attr, attr_val in list(vars(value).items()):
+                        try:
+                            setattr(value, attr, _sanitize_obj(attr_val, seen))
+                        except Exception:
+                            pass
+                return value
 
             def _compat_torch_load(*args, **kwargs):
                 kwargs.setdefault("weights_only", False)
-                if kwargs.get("map_location") is None:
-                    kwargs["map_location"] = self.device
+                if target_device.type == "cpu":
+                    kwargs["map_location"] = target_device
                 obj = orig_torch_load(*args, **kwargs)
-                if isinstance(obj, dict) and isinstance(obj.get("hyper_parameters"), dict):
-                    hparams = obj["hyper_parameters"]
-                    if "monotone_constaints" in hparams:
-                        val = hparams.pop("monotone_constaints")
-                        hparams.setdefault("monotone_constraints", val)
-                return obj
+                return _sanitize_obj(obj, set())
 
             torch.load = _compat_torch_load
             try:
