@@ -31,7 +31,13 @@ class TFTService:
 
             def _compat_torch_load(*args, **kwargs):
                 kwargs.setdefault("weights_only", False)
-                return orig_torch_load(*args, **kwargs)
+                obj = orig_torch_load(*args, **kwargs)
+                if isinstance(obj, dict) and isinstance(obj.get("hyper_parameters"), dict):
+                    hparams = obj["hyper_parameters"]
+                    if "monotone_constaints" in hparams:
+                        val = hparams.pop("monotone_constaints")
+                        hparams.setdefault("monotone_constraints", val)
+                return obj
 
             torch.load = _compat_torch_load
             try:
