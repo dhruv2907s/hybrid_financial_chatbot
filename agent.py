@@ -264,7 +264,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.3-70b-versatile", temperature=0)
+llm = ChatGroq(model=os.getenv("GROQ_MODEL", "llama-3.1-8b-instant"), temperature=0)
 llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
 # Greetings and off-topic messages — handle without touching a tool
