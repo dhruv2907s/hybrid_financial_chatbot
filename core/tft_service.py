@@ -1,3 +1,4 @@
+from pathlib import Path
 import time
 import torch
 import numpy as np
@@ -17,22 +18,45 @@ class TFTService:
         print(f"\n[🧠 SYSTEM] Booting up PyTorch Temporal Fusion Transformer...")
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         print(f"[🧠 SYSTEM] Hardware acceleration: {self.device}")
-        
+        self.load_error = None
+
+        resolved_path = Path(model_path)
+        if not resolved_path.is_absolute() and not resolved_path.exists():
+            resolved_path = Path(__file__).resolve().parent.parent / model_path
+
         try:
-            self.model = TemporalFusionTransformer.load_from_checkpoint(model_path)
+            # PyTorch 2.6+ defaults torch.load(..., weights_only=True), which rejects
+            # pytorch_forecasting encoders/normalizers stored inside Lightning checkpoints.
+            orig_torch_load = torch.load
+
+            def _compat_torch_load(*args, **kwargs):
+                kwargs.setdefault("weights_only", False)
+                return orig_torch_load(*args, **kwargs)
+
+            torch.load = _compat_torch_load
+            try:
+                self.model = TemporalFusionTransformer.load_from_checkpoint(
+                    str(resolved_path),
+                    map_location=self.device,
+                )
+            finally:
+                torch.load = orig_torch_load
+
             self.model.to(self.device)
             self.model.eval()
             print(f"[✅ SYSTEM] Champion TFT Model loaded successfully.")
             self.is_loaded = True
         except Exception as e:
-            print(f"[❌ SYSTEM] Warning: Could not load TFT model at {model_path}. Error: {e}")
+            self.load_error = str(e)
+            print(f"[❌ SYSTEM] Warning: Could not load TFT model at {resolved_path}. Error: {e}")
             self.is_loaded = False
 
     def predict_direction(self, ticker: str) -> dict:
         start_time = time.time()
         
         if not self.is_loaded:
-            return {"error": "PyTorch model is offline. Cannot make predictions."}
+            detail = f" ({self.load_error})" if self.load_error else ""
+            return {"error": f"PyTorch model is offline. Cannot make predictions.{detail}"}
 
         try:
             ticker = ticker.upper()
