@@ -1,0 +1,42 @@
+# Keeps the FinanceBot demo on Streamlit Community Cloud from going to sleep.
+#
+# Streamlit puts free apps to sleep after 12 hours with no visitors, and a plain HTTP ping
+# doesn't count as a visit. This opens the app in a headless browser every 6 hours (well
+# inside 12, even if GitHub starts a run late) and clicks "Yes, get this app back up!"
+# if it did fall asleep. A failed run (app still down) shows as red in the Actions tab.
+name: Keep Streamlit app awake
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch: {}   # "Run workflow" button: wake it now, e.g. before a demo
+
+permissions:
+  contents: read
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install a headless browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Visit the app
+        env:
+          STREAMLIT_APP_URL: https://finance-chat-bot.streamlit.app/
+        run: python scripts/wake_streamlit.py
+      - name: Keep a screenshot if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: streamlit-wake-screenshot
+          path: streamlit-wake.png
+          if-no-files-found: ignore
